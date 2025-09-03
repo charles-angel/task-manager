@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUYO Task Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #6dd5fa, #2980b9);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      margin-top: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #3b3b3b;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    input, select, button {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2ecc71;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #27ae60;
+    }
+    #searchBar {
+      width: 200px;
+      border: 1px solid #aaa;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .column {
+      background: #e0f7fa;
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 300px;
+    }
+    .column h3 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .task {
+      background: white;
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .low { border-left: 5px solid green; }
+    .medium { border-left: 5px solid orange; }
+    .high { border-left: 5px solid red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>GUYO Task Manager</h1>
+
+    <!-- Controls (Add + Search) -->
+    <div class="controls">
+      <input type="text" id="taskInput" placeholder="New task">
+      <select id="priority">
+        <option value="low">Low Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+      <button onclick="addTask()">Add Task</button>
+      <input type="text" id="searchBar" placeholder="Search task..." onkeyup="searchTask()">
+    </div>
+
+    <!-- Task Board -->
+    <div class="board">
+      <div class="column" id="todo">
+        <h3>To Do</h3>
+      </div>
+      <div class="column" id="inprogress">
+        <h3>In Progress</h3>
+      </div>
+      <div class="column" id="done">
+        <h3>Done</h3>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function addTask() {
+      let taskInput = document.getElementById("taskInput");
+      let priority = document.getElementById("priority").value;
+      let todo = document.getElementById("todo");
+
+      if (taskInput.value.trim() === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      // Create task element
+      let task = document.createElement("div");
+      task.className = "task " + priority;
+      task.textContent = taskInput.value;
+
+      // Add click to move task
+      task.onclick = function () {
+        if (task.parentElement.id === "todo") {
+          document.getElementById("inprogress").appendChild(task);
+        } else if (task.parentElement.id === "inprogress") {
+          document.getElementById("done").appendChild(task);
+        } else {
+          document.getElementById("todo").appendChild(task);
+        }
+      };
+
+      todo.appendChild(task);
+      taskInput.value = "";
+    }
+
+    function searchTask() {
+      let input = document.getElementById("searchBar").value.toLowerCase();
+      let tasks = document.querySelectorAll(".task");
+
+      tasks.forEach(task => {
+        let text = task.textContent.toLowerCase();
+        task.style.display = text.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
